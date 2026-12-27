@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """SEO-rename images before WordPress upload and report oversized files."""
+import hashlib
 import os,re,sys
 def slug(name):
-    stem=os.path.splitext(name)[0].lower(); return re.sub(r'[^a-z0-9]+','-',stem).strip('-')
+    stem = os.path.splitext(name)[0].lower()
+    words = re.sub(r'[^a-z0-9]+', '-', stem).strip('-')
+    return words or 'image-' + hashlib.sha256(stem.encode()).hexdigest()[:12]
 def main(folder):
     for f in sorted(os.listdir(folder)):
         if f.lower().endswith(('.jpg','.jpeg','.png','.webp')):
